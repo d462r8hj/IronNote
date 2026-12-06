@@ -166,7 +166,7 @@ h1, h2, h3, p { margin: 0; }
 .num-grid h3 { font-size: 24px; font-weight: 700; line-height: 30px; margin-bottom: 14px; }
 .num-grid .big { font-size: 34px; font-weight: 700; line-height: 40px; margin-bottom: 4px; letter-spacing: .02em; }
 .num-grid p { font-size: 22.4px; font-weight: 600; line-height: 1.4; margin-bottom: 10px; }
-.num-grid .col { padding: 0 16px; }
+.num-grid .col { padding: 0 15px; }
 .numbers .closing { font-size: 28px; font-weight: 600; line-height: 1.3; text-align: center; margin-top: 52px; }
 
 /* ---------- Devices ---------- */
