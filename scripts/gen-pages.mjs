@@ -179,12 +179,12 @@ const voiceHtml = voices.map(([ini, bg, shape, quote, who, role]) => `
       </div>`).join('');
 
 const works = [
-  ['JSON', '#1f6feb', '“Pick a folder and Ironnote keeps a readable copy of every workout there, always up to date.”', '- Folder sync, JSON'],
-  ['CSV', '#2f8f46', '“Spreadsheet-ready tables for workouts, sets and measurements, rewritten after every change.”', '- Folder sync, CSV'],
-  ['MariaDB', '#003545', '“Point it at your own server and every set arrives in tidy SQL tables.”', '- Self-hosted database'],
-  ['Syncthing', '#0891b2', '“Any sync tool works: Syncthing, Nextcloud or a shared drive carry the files between machines.”', '- Works with your sync tool'],
-  ['Grafana', '#e8590c', '“Build dashboards on top of your own data with the tools you already use for analytics.”', '- Personal analytics'],
-  ['Docker', '#1d63ed', '“One compose file starts the database and the small sync service on any home server.”', '- Easy self-hosting'],
+  ['JSON', '#161616', '“Pick a folder and Ironnote keeps a readable copy of every workout there, always up to date.”', '- Folder sync, JSON'],
+  ['CSV', '#161616', '“Spreadsheet-ready tables for workouts, sets and measurements, rewritten after every change.”', '- Folder sync, CSV'],
+  ['MariaDB', '#161616', '“Point it at your own server and every set arrives in tidy SQL tables.”', '- Self-hosted database'],
+  ['Syncthing', '#161616', '“Any sync tool works: Syncthing, Nextcloud or a shared drive carry the files between machines.”', '- Works with your sync tool'],
+  ['Grafana', '#161616', '“Build dashboards on top of your own data with the tools you already use for analytics.”', '- Personal analytics'],
+  ['Docker', '#161616', '“One compose file starts the database and the small sync service on any home server.”', '- Easy self-hosting'],
 ];
 const worksHtml = works.map(([mark, color, text, by]) => `
       <a class="work" href="https://github.com/d462r8hj/IronNote/blob/main/docs/SYNC.md">
