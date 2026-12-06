@@ -1,0 +1,33 @@
+# MariaDB + Ironnote sync service. Usage:
+#   cp .env.example .env   # then edit the secrets
+#   docker compose up -d
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ironnote
+      MARIADB_USER: ironnote
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - ironnote-db:/var/lib/mysql
+    ports:
+      - "127.0.0.1:3306:3306" # reachable from this machine for Grafana / Metabase / SQL clients
+
+  sync:
+    build: .
+    restart: unless-stopped
+    depends_on: [db]
+    environment:
+      SYNC_TOKEN: ${SYNC_TOKEN}
+      DB_HOST: db
+      DB_USER: ironnote
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ironnote
+      CORS_ORIGIN: "*"
+    ports:
+      - "8787:8787"
+
+volumes:
+  ironnote-db:

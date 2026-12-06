@@ -1,0 +1,11 @@
+{
+  "name": "Ironnote",
+  "short_name": "Ironnote",
+  "description": "Open-source workout notebook with automatic sync to your own files or database.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1114",
+  "theme_color": "#0f1114",
+  "icons": [{ "src": "../favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

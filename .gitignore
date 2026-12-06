@@ -1,0 +1,9 @@
+node_modules
+dist
+desktop/node_modules
+desktop/out
+desktop/web
+server/node_modules
+server/data
+server/.env
+.DS_Store

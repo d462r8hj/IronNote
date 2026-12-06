@@ -1,0 +1,27 @@
+{
+  "name": "ironnote-desktop",
+  "productName": "Ironnote",
+  "version": "0.1.0",
+  "description": "Ironnote workout notebook for macOS and Linux",
+  "license": "MIT",
+  "author": "Ironnote contributors",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-web": "node prepare-web.cjs",
+    "start": "npm run prepare-web && electron .",
+    "dist:mac": "npm run prepare-web && electron-builder --mac",
+    "dist:linux": "npm run prepare-web && electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "org.ironnote.desktop",
+    "productName": "Ironnote",
+    "files": ["main.cjs", "preload.cjs", "web/**/*"],
+    "directories": { "output": "out" },
+    "mac": { "category": "public.app-category.healthcare-fitness", "target": ["dmg", "zip"] },
+    "linux": { "category": "Utility", "target": ["AppImage", "deb", "tar.gz"] }
+  }
+}
