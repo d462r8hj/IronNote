@@ -1,78 +1,35 @@
 # Ironnote
 
-**An open-source workout notebook for Mac, Linux and the web — with automatic sync to files or a database you own.**
+**An open-source workout notebook — native on macOS, iPhone, Windows and Linux, with automatic sync to files or a database you own.**
 
-Ironnote is a gym log in the spirit of the best phone workout trackers, rebuilt for the desktop:
+> **Status: native rewrite.** The first prototype was a React web app wrapped in Electron and Capacitor.
+> It has been removed from `main`; the last state is kept at the tag
+> [`web-prototype`](https://github.com/d462r8hj/IronNote/tree/web-prototype) as the feature reference.
 
-- **Log workouts fast** — sets table with *Previous / weight / reps / ✓*, warm-up, drop and failure sets, supersets, notes, rest timer with sound, and a watch-style **Focus mode** you drive with the keyboard.
-- **Templates & folders** — build routines, start them in one click, update them after a session, archive old ones.
-- **History & calendar** — every session with duration, volume, PRs and best sets; edit past workouts or save them as templates.
-- **Exercises** — 80+ built-in exercises plus your own, filter by body part and category, sort by name / frequency / last performed, per-exercise history, charts (estimated 1RM, heaviest weight, volume) and records.
-- **Measurements** — body weight, body fat, calories and 15 body-part measurements with charts.
-- **Dashboard** — workouts per week with a weekly goal, volume per week, weight and body-fat trends.
-- **Import** your history from a per-set CSV export of another tracker (comma or semicolon separated).
-- Dark and light themes, kg / lb, cm / in, Monday or Sunday weeks.
+## What stays
 
-## Sync — no manual exports
+- **[docs/SYNC.md](docs/SYNC.md)** – the sync format (`ironnote.json` plus `workouts.csv`, `measurements.csv`,
+  `exercises.csv` in a sync folder; per-record change times, newest wins, deletion markers). The native apps
+  keep this format so existing sync folders keep working.
+- **[server/](server/)** – the small sync service that mirrors every change into MariaDB / MySQL
+  (`docker compose up -d`, see `server/.env.example`).
+- **[docs/PRIVACY.md](docs/PRIVACY.md)**
 
-| Option | What it does | Good for |
-| --- | --- | --- |
-| **Sync folder** | Keeps `ironnote.json` (the whole notebook) and `workouts.csv`, `measurements.csv`, `exercises.csv` up to date in a folder you choose, and merges in changes other machines wrote there. | Syncthing, Nextcloud, Dropbox, iCloud Drive, a NAS share; spreadsheets, pandas, DuckDB |
-| **Your own MariaDB / MySQL** | A tiny sync service (in `server/`) receives every change and mirrors it into SQL tables (`workouts`, `workout_sets`, `exercises`, `measurements`, view `v_sets`). | Grafana, Metabase, Superset, plain SQL |
+## Planned architecture
 
-Both run automatically after every change, once a minute and when the window regains focus. Records are merged one by one (newest change wins), so several computers can share the same folder or database. See [docs/SYNC.md](docs/SYNC.md).
+A shared Rust core (data model, CSV import, sync folder and database sync) with a native UI per platform:
+SwiftUI for macOS and iPhone, WinUI 3 for Windows and GTK 4 / libadwaita for Linux.
 
-## Get it
+## Features to carry over (from the prototype)
 
-- **Web app**: open `/app/` of the built site in Chrome, Edge, Chromium, Firefox or Safari. In Chromium-based browsers you can *Install* it as a desktop app and use folder sync.
-- **macOS / Linux app**: download from [Releases](https://github.com/d462r8hj/IronNote/releases) (`.dmg`, `.AppImage`, `.deb`, `.tar.gz`), or build it yourself:
+- Fast workout logging: sets table with previous / weight / reps / ✓, warm-up, drop and failure sets,
+  supersets, notes, rest timer, keyboard-driven focus mode
+- Templates and folders, history and calendar, PRs and best sets
+- 80+ built-in exercises plus custom ones, per-exercise charts (estimated 1RM, heaviest weight, volume)
+- Measurements (body weight, body fat, calories, 15 body parts) with charts, weekly dashboard
+- Import from a per-set CSV export of another tracker
+- Dark and light themes, kg / lb, cm / in
 
-```bash
-npm install
-npm run build            # builds the website + web app into dist/
-cd desktop
-npm install
-npm run dist:mac         # or: npm run dist:linux
-```
+## License
 
-## iPhone app
-
-The iPhone app is the same workout app in a native shell (Capacitor), with a dark launch screen and the Ironnote icon.
-
-```bash
-npm install && npm run build      # in the repository root
-cd mobile
-npm install
-npm run sync                      # copies the web app into the Xcode project
-npm run open                      # opens ios/App/App.xcodeproj in Xcode
-```
-
-In Xcode: select the **App** target → *Signing & Capabilities* → choose your Apple ID team, plug in your iPhone (Developer Mode on), pick it as the run destination and press **Run**. A free Apple ID works for testing (the app then runs for 7 days before you need to run it again from Xcode). Folder sync isn't available on iPhone; use the database sync there.
-
-## Self-hosting the database sync
-
-```bash
-cd server
-cp .env.example .env     # set SYNC_TOKEN and the database passwords
-docker compose up -d
-```
-
-Then in Ironnote → *Settings → Your own database* enter `http://your-server:8787` and the `SYNC_TOKEN`.
-
-## Project layout
-
-```
-index.html, love/         website (generated by scripts/gen-pages.mjs)
-app/                      the workout app (React + TypeScript, src/tracker/)
-desktop/                  Electron shell for macOS and Linux
-server/                   sync service + MariaDB schema + docker compose
-docs/                     sync guide and privacy notes
-```
-
-## Privacy
-
-No accounts, no analytics, no tracking. Your notebook is stored on your computer (IndexedDB) and only goes where you point sync. See [docs/PRIVACY.md](docs/PRIVACY.md).
-
-## Licence
-
-MIT — see [LICENSE](LICENSE). Ironnote is an independent project and is not affiliated with any other workout app.
+MIT, see [LICENSE](LICENSE).
