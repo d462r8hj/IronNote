@@ -2,8 +2,9 @@
 
 **An open-source workout notebook — native on macOS, iPhone, Windows and Linux, with automatic sync to files or a database you own.**
 
-> **Status: native rewrite.** The first prototype was a React web app wrapped in Electron and Capacitor.
-> It has been removed from `main`; the last state is kept at the tag
+> **Status: native rewrite.** The Rust core and the macOS app (SwiftUI) are in place: log workouts, history,
+> exercises, measurements, sync folder, CSV import. iPhone, Windows and Linux follow – see [BACKLOG.md](BACKLOG.md).
+> The first prototype (React in Electron/Capacitor) is kept at the tag
 > [`web-prototype`](https://github.com/d462r8hj/IronNote/tree/web-prototype) as the feature reference.
 
 ## What stays
@@ -15,10 +16,30 @@
   (`docker compose up -d`, see `server/.env.example`).
 - **[docs/PRIVACY.md](docs/PRIVACY.md)**
 
-## Planned architecture
+## Architecture
 
-A shared Rust core (data model, CSV import, sync folder and database sync) with a native UI per platform:
-SwiftUI for macOS and iPhone, WinUI 3 for Windows and GTK 4 / libadwaita for Linux.
+| Part | Where | Status |
+| --- | --- | --- |
+| Rust core: data model, merging, sync folder, CSV tables and import | [`ironnote-core/`](ironnote-core/) | done, `cargo test` |
+| Swift bindings (UniFFI) as a local Swift package | `build-xcframework.sh` → `generated/` | done |
+| SwiftUI app, macOS 14+ (views shared with iPhone) | [`IronNoteApp/`](IronNoteApp/) | macOS done, iPhone target open |
+| WinUI 3 (Windows), GTK 4 / libadwaita (Linux, Steam Deck) | – | planned, see BACKLOG |
+
+Design follows the shared look of the native apps (`GiroCrab/DESIGN.md`): flat main columns, slate text in
+three steps, one accent colour, numbers with tabular digits.
+
+## Build (Mac)
+
+Requirements: Xcode 15+, Rust via rustup (targets `aarch64-apple-darwin`, for iOS also `aarch64-apple-ios`,
+`aarch64-apple-ios-sim`).
+
+```bash
+cargo test                       # core tests
+./package-macos-app.sh --open    # core + bindings + app → dist/IronNote.app
+```
+
+During development: `./build-xcframework.sh --macos-only`, then `cd IronNoteApp && swift run IronNoteMac`
+(`--data-dir <folder>` uses another notebook folder than `~/Library/Application Support/IronNote`).
 
 ## Features to carry over (from the prototype)
 

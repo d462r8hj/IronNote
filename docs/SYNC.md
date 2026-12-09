@@ -19,7 +19,7 @@ Put the folder inside Syncthing, Nextcloud, Dropbox, iCloud Drive or a network s
 
 Weights are always stored in kilograms in the files; the app shows your preferred unit.
 
-**Where it works:** the macOS and Linux desktop apps, and Chromium-based browsers (Chrome, Edge, Brave, Chromium). After a browser restart, click *Sync now* once to grant access to the folder again.
+**Where it works:** the native macOS app (Settings: *Sync & Settings → Choose a sync folder*). iPhone, Windows and Linux use the same format once their apps exist.
 
 ### Analytics on the files
 

@@ -10,3 +10,8 @@ server/.env
 mobile/node_modules
 mobile/web
 mobile/ios/build
+target
+generated
+.build
+IronNoteApp/.build
+dist
