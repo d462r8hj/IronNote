@@ -35,6 +35,20 @@ npm install
 npm run dist:mac         # or: npm run dist:linux
 ```
 
+## iPhone app
+
+The iPhone app is the same workout app in a native shell (Capacitor), with a dark launch screen and the Ironnote icon.
+
+```bash
+npm install && npm run build      # in the repository root
+cd mobile
+npm install
+npm run sync                      # copies the web app into the Xcode project
+npm run open                      # opens ios/App/App.xcodeproj in Xcode
+```
+
+In Xcode: select the **App** target → *Signing & Capabilities* → choose your Apple ID team, plug in your iPhone (Developer Mode on), pick it as the run destination and press **Run**. A free Apple ID works for testing (the app then runs for 7 days before you need to run it again from Xcode). Folder sync isn't available on iPhone; use the database sync there.
+
 ## Self-hosting the database sync
 
 ```bash

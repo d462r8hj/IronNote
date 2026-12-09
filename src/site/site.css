@@ -327,7 +327,7 @@ h1, h2, h3, p { margin: 0; }
   .site-header .container { padding: 0 10px; }
   .site-nav { display: none; float: none; position: absolute; top: 57px; left: 0; right: 0; flex-direction: column; height: auto; background: var(--dark); }
   .site-nav.open { display: flex; }
-  .menu-btn { display: block; float: right; width: 44px; height: 44px; margin-top: 6px; background: none; border: 0; color: #fff; opacity: .6; cursor: pointer; }
+  .menu-btn { display: block; float: right; width: 44px; height: 44px; margin-top: 6px; background: none; border: 0; color: #fff; cursor: pointer; }
   .menu-btn span { display: block; height: 2px; background: currentColor; margin: 6px 10px; }
   .container { padding: 0 20px; }
   .feature-grid, .feature.one .feature-grid, .feature.two .feature-grid { grid-template-columns: 1fr; width: auto; margin: 0; row-gap: 70px; text-align: center; }

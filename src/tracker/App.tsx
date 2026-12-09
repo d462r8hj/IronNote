@@ -131,7 +131,7 @@ function Shell() {
   return (
     <div className={'shell' + (active && panelOpen ? ' with-panel' : '')}>
       <aside className="sidebar">
-        <a className="side-brand" href="../" title="Ironnote website"><span className="logo-mark" /> Ironnote</a>
+        <a className="side-brand" href="../" title="Ironnote website"><img className="logo-mark" src="../icon.svg" alt="" /> Ironnote</a>
         <nav>
           {TABS.map(([id, label, icon], i) => (
             <button key={id} className={'side-item' + (tab === id ? ' on' : '')} onClick={() => setTab(id)} title={`${label} (Ctrl/⌘ ${i + 1})`}>

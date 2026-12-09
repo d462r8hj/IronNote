@@ -6,11 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const logo = (w, h) => `<svg viewBox="0 0 180 33" width="${w}" height="${h}" aria-hidden="true">
-  <rect x="1" y="4" width="25" height="25" rx="6" fill="#35a7ff"/>
-  <rect x="6" y="10" width="15" height="2.6" rx="1.3" fill="#fff"/>
-  <rect x="6" y="15.2" width="15" height="2.6" rx="1.3" fill="#fff" opacity=".8"/>
-  <rect x="6" y="20.4" width="9" height="2.6" rx="1.3" fill="#fff" opacity=".6"/>
+const logo = (w, h, prefix) => `<svg viewBox="0 0 180 33" width="${w}" height="${h}" aria-hidden="true">
+  <image href="${prefix}icon.svg" x="0" y="2.5" width="28" height="28"/>
   <text x="34" y="25.5" fill="#fff" font-family="Inter, sans-serif" font-size="24" font-weight="700" letter-spacing=".5">IRONNOTE</text>
 </svg>`;
 
@@ -22,6 +19,7 @@ const head = (title, desc, prefix) => `<!doctype html>
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${prefix}apple-touch-icon.png">
 <script type="module" src="${prefix}src/site/site.ts"></script>
 </head>
 <body>`;
@@ -29,7 +27,7 @@ const head = (title, desc, prefix) => `<!doctype html>
 const header = (prefix) => `
 <div class="site-header" role="banner">
   <div class="container">
-    <a class="brand" id="home" href="${prefix}" aria-label="Ironnote home">${logo(180, 33)}</a>
+    <a class="brand" id="home" href="${prefix}" aria-label="Ironnote home">${logo(180, 33, prefix)}</a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="site-nav" role="navigation">
       <a href="${prefix}#features">Learn More</a>
@@ -61,7 +59,7 @@ const footer = (prefix) => `
 <div class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <a class="footer-brand" href="${prefix}" aria-label="Ironnote home">${logo(200, 37)}</a>
+      <a class="footer-brand" href="${prefix}" aria-label="Ironnote home">${logo(200, 37, prefix)}</a>
       <div class="footer-col">
         <h4>Resources</h4>
         <a href="https://github.com/d462r8hj/IronNote#readme">Documentation</a>

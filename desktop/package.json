@@ -17,7 +17,7 @@
     "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "org.ironnote.desktop",
+    "appId": "io.github.d462r8hj.ironnote.desktop",
     "productName": "Ironnote",
     "files": ["main.cjs", "preload.cjs", "web/**/*"],
     "directories": { "output": "out" },
