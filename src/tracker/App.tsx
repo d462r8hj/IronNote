@@ -176,7 +176,7 @@ function Shell() {
       )}
       {rest && !focus && <RestTimer end={rest.end} total={rest.total} label={rest.label} onAdjust={(d) => setRest((r) => r && { ...r, end: r.end + d * 1000, total: Math.max(1, r.total + d) })} onSkip={() => setRest(null)} />}
       {restPicker && <RestPicker onClose={() => setRestPicker(false)} onPick={(s) => { startRest(s, 'Custom timer'); setRestPicker(false); }} />}
-      {focus && active && <FocusMode value={active} onChange={saveActive} onClose={() => setFocus(false)} onRestStart={startRest} rest={rest} />}
+      {focus && active && <FocusMode value={active} onChange={saveActive} onClose={() => setFocus(false)} onRestStart={startRest} onSkipRest={() => setRest(null)} rest={rest} />}
       {finishAsk && (
         <Modal title="Finish workout?" onClose={() => setFinishAsk(false)}>
           <p className="muted">Some sets in this workout are not marked as complete.</p>

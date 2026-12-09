@@ -8,7 +8,7 @@
 // Without DB_HOST it stores the notebook in ./data/ironnote.json instead.
 //
 // Environment:
-//   PORT=8787  SYNC_TOKEN=<secret>  CORS_ORIGIN=*
+//   PORT=8787  SYNC_TOKEN=<secret>  CORS_ORIGIN=*  DATA_DIR=./data (file mode)
 //   DB_HOST DB_PORT=3306 DB_USER DB_PASSWORD DB_NAME=ironnote
 import http from 'node:http';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
@@ -124,7 +124,7 @@ async function sqlStore() {
 
 // ---------------- storage: JSON file fallback ----------------
 function fileStore() {
-  const file = resolve(here, 'data', 'ironnote.json');
+  const file = resolve(process.env.DATA_DIR || resolve(here, 'data'), 'ironnote.json');
   return {
     name: 'json file',
     async load() { try { return JSON.parse(await readFile(file, 'utf8')); } catch { return null; } },

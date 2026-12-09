@@ -297,7 +297,7 @@ export function RestPicker({ onPick, onClose }: { onPick: (s: number) => void; o
 }
 
 // ---------------- focus mode (watch-style, one set at a time) ----------------
-export function FocusMode({ value, onChange, onClose, onRestStart, rest }: { value: Workout; onChange: (w: Workout) => void; onClose: () => void; onRestStart: (s: number, l: string) => void; rest: { end: number; label: string } | null }) {
+export function FocusMode({ value, onChange, onClose, onRestStart, onSkipRest, rest }: { value: Workout; onChange: (w: Workout) => void; onClose: () => void; onRestStart: (s: number, l: string) => void; onSkipRest: () => void; rest: { end: number; label: string } | null }) {
   const { db } = useNotebook();
   const u = useUnits();
   const setText = useSetText();
@@ -323,7 +323,7 @@ export function FocusMode({ value, onChange, onClose, onRestStart, rest }: { val
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowLeft') setPos((p) => Math.max(0, p - 1));
       if (e.key === 'ArrowRight') setPos((p) => Math.min(flat.length - 1, p + 1));
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); complete(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (rest && rest.end > Date.now()) onSkipRest(); else complete(); }
       if (e.key === '+' || e.key === '=') patch({ weight: Math.max(0, (cur?.s.weight || 0) + u.fromDisplay(step)!) });
       if (e.key === '-') patch({ weight: Math.max(0, (cur?.s.weight || 0) - u.fromDisplay(step)!) });
       if (e.key === 'ArrowUp') { e.preventDefault(); patch({ reps: (cur?.s.reps || 0) + 1 }); }
@@ -359,9 +359,9 @@ export function FocusMode({ value, onChange, onClose, onRestStart, rest }: { val
         <div className="focus-nav">
           <button onClick={() => setPos((p) => Math.max(0, p - 1))} aria-label="Previous set">‹</button>
           <button onClick={() => setPos((p) => Math.min(flat.length - 1, p + 1))} aria-label="Next set">›</button>
-          <button className="go" onClick={complete} aria-label="Complete set">✓</button>
+          {resting ? <button className="skip" onClick={onSkipRest} aria-label="Skip rest">Skip</button> : <button className="go" onClick={complete} aria-label="Complete set">✓</button>}
         </div>
-        <p className="focus-keys">Keys: ← → move · + − weight · ↑ ↓ reps · Enter complete · Esc close</p>
+        <p className="focus-keys">Keys: ← → move · + − weight · ↑ ↓ reps · Enter complete / skip rest · Esc close</p>
       </div>
     </div>
   );

@@ -252,6 +252,7 @@ code { font-size: 0.9em; background: var(--card2); padding: 0 4px; border-radius
 .focus-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
 .focus-nav button { height: 60px; border-radius: 30px; color: #fff; font-size: 30px; background: rgba(255,255,255,.08); }
 .focus-nav .go { background: #31c75f; }
+.focus-nav .skip { background: rgba(255,255,255,.22); font-size: 22px; font-weight: 600; }
 .focus-keys { text-align: center; color: rgba(255,255,255,.45); font-size: 12px; margin-top: 14px; }
 
 /* ---------- toasts ---------- */
