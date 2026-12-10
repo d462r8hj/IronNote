@@ -1,0 +1,22 @@
+[package]
+name = "ironnote-gtk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Ironnote for Linux (GTK 4 / libadwaita)"
+publish = false
+
+[[bin]]
+name = "ironnote"
+path = "src/main.rs"
+
+[dependencies]
+ironnote-core = { path = "../ironnote-core" }
+# GTK 4.14 / libadwaita 1.5 = Ubuntu 24.04 (the build distrobox on the Steam Deck).
+gtk = { package = "gtk4", version = "0.11", features = ["gnome_46"] }
+adw = { package = "libadwaita", version = "0.9", features = ["v1_5"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[lints]
+workspace = true
