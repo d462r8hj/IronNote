@@ -41,14 +41,16 @@ impl From<std::io::Error> for CoreError {
 
 type Result<T> = std::result::Result<T, CoreError>;
 
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, uniffi::Record)]
+#[serde(rename_all = "camelCase")]
 pub struct SyncReport {
     pub at: Millis,
     pub folder: String,
     pub workouts: u32,
 }
 
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, uniffi::Record)]
+#[serde(rename_all = "camelCase")]
 pub struct ImportReport {
     pub workouts_added: u32,
     pub workouts_already_present: u32,

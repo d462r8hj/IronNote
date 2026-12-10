@@ -261,7 +261,8 @@ pub fn previous_sets(db: &Db, exercise_id: &str, before: Millis) -> Vec<SetEntry
     vec![]
 }
 
-#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, uniffi::Record)]
+#[serde(rename_all = "camelCase")]
 pub struct HistoryPoint {
     pub at: Millis,
     pub workout_id: String,

@@ -1,0 +1,22 @@
+[package]
+name = "ironnote-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "C ABI with JSON requests for front ends without UniFFI bindings (WinUI 3 / C#)"
+publish = false
+
+[lib]
+name = "ironnote_ffi"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+ironnote-core = { path = "../ironnote-core" }
+serde = "1"
+serde_json = "1"
+
+# `unsafe` only for the two extern "C" functions (raw C strings); not the
+# workspace's `forbid`, which could not be lifted there.
+[lints.rust]
+unsafe_code = "deny"

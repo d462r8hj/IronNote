@@ -1,9 +1,12 @@
 # Backlog
 
-State after milestone 1 (December 2026): `ironnote-core` (Rust) plus the SwiftUI app for macOS.
-The app logs workouts from templates or empty, keeps them in `~/Library/Application Support/IronNote/notebook.json`
-and writes the sync folder from [docs/SYNC.md](docs/SYNC.md) after every change, once a minute and when it
-becomes active.
+State in December 2026: `ironnote-core` (Rust) plus native apps for macOS (SwiftUI), Windows (WinUI 3, on
+`ironnote-ffi`) and Linux / Steam Deck (GTK 4 / libadwaita). All three log workouts from templates or empty and
+write the sync folder from [docs/SYNC.md](docs/SYNC.md) after every change, once a minute and when the window
+becomes active. Checked on each platform with the same test notebook: the CSV tables came out byte-identical, `ironnote.json`
+differed only in one change time.
+
+The feature items below (rest timer, supersets, template editor, charts, database sync) apply to all three apps.
 
 ## Next: Apple
 
@@ -22,25 +25,18 @@ becomes active.
   belongs in the core (`reqwest`, blocking or async through UniFFI), settings fields already exist.
 - Release bundle: notarisation, Sparkle updates, Homebrew cask (as GiroCrab).
 
-## Windows: WinUI 3
+## Windows (WinUI 3) – open
 
-1. Build `ironnote-core` as `cdylib` for `x86_64-pc-windows-msvc` / `aarch64-pc-windows-msvc` on the Windows machine
-   (`git pull`, `cargo build -p ironnote-core --release`).
-2. C# bindings: `uniffi-bindgen-cs` (NordSecurity) against the same proc-macro metadata; no UDL needed.
-   Alternative if that lags behind uniffi 0.32: a small C ABI with JSON in/out (a `serde` feature as in GiroCrab).
-3. WinUI 3 app (`IronNoteWindows/`, Windows App SDK, `NavigationView` with the same sections as the Mac sidebar,
-   Mica backdrop, colours from GiroCrab/DESIGN.md as `ThemeResource`s).
-4. Data in `%LOCALAPPDATA%\IronNote\notebook.json`; sync folder via `FolderPicker`.
-5. CI: `windows-latest` builds the core and the app (`dotnet build`), MSIX package.
+- Packaging: MSI or ZIP from `windows\build.ps1 -Publish` (as Recipe-Journal's `scripts\make-msi.ps1`), ARM64 build.
+- Accent set from the design system (`DesignSystem.Accent.*.xaml`) instead of the system accent colour.
+- CI: `windows-latest` builds `ironnote-ffi` and the app.
+- The C ABI (`ironnote-ffi`, JSON) was chosen over `uniffi-bindgen-cs`, which does not support uniffi 0.32 yet.
 
-## Linux / Steam Deck: GTK 4 + libadwaita
+## Linux / Steam Deck (GTK 4) – open
 
-1. Rust front end in the same workspace (`ironnote-gtk`, gtk4-rs + libadwaita-rs): links `ironnote-core` directly,
-   no FFI layer needed.
-2. `AdwNavigationSplitView` (sidebar + content) on the desktop, collapses to a single pane on narrow windows
-   (Steam Deck in game mode); larger hit targets for touch.
-3. Data in `$XDG_DATA_HOME/ironnote/notebook.json`; sync folder via the `FileChooser` portal so it works in Flatpak.
-4. Flatpak manifest (`io.github.d462r8hj.ironnote`) – the Steam Deck installs it from desktop mode.
+- Flatpak manifest (`io.github.d462r8hj.ironnote`) with `.desktop` file and icon, so the Deck installs it from
+  desktop mode; the folder chooser already uses the portal-capable `GtkFileDialog`.
+- Larger hit targets for touch in game mode (the window already collapses to one pane below 640 sp).
 
 ## Core
 

@@ -2,8 +2,9 @@
 
 **An open-source workout notebook — native on macOS, iPhone, Windows and Linux, with automatic sync to files or a database you own.**
 
-> **Status: native rewrite.** The Rust core and the macOS app (SwiftUI) are in place: log workouts, history,
-> exercises, measurements, sync folder, CSV import. iPhone, Windows and Linux follow – see [BACKLOG.md](BACKLOG.md).
+> **Status: native rewrite.** The Rust core and the apps for macOS (SwiftUI), Windows (WinUI 3) and Linux
+> (GTK 4 / libadwaita, also on the Steam Deck) are in place: log workouts, history, exercises, measurements,
+> sync folder, CSV import. The iPhone target follows – see [BACKLOG.md](BACKLOG.md).
 > The first prototype (React in Electron/Capacitor) is kept at the tag
 > [`web-prototype`](https://github.com/d462r8hj/IronNote/tree/web-prototype) as the feature reference.
 
@@ -23,10 +24,13 @@
 | Rust core: data model, merging, sync folder, CSV tables and import | [`ironnote-core/`](ironnote-core/) | done, `cargo test` |
 | Swift bindings (UniFFI) as a local Swift package | `build-xcframework.sh` → `generated/` | done |
 | SwiftUI app, macOS 14+ (views shared with iPhone) | [`IronNoteApp/`](IronNoteApp/) | macOS done, iPhone target open |
-| WinUI 3 (Windows), GTK 4 / libadwaita (Linux, Steam Deck) | – | planned, see BACKLOG |
+| C ABI with JSON requests (for C#) | [`ironnote-ffi/`](ironnote-ffi/) | done |
+| WinUI 3 app, Windows 10 1809+ (.NET 8, Windows App SDK 1.6) | [`windows/`](windows/) | done |
+| GTK 4 / libadwaita app, Linux and Steam Deck | [`ironnote-gtk/`](ironnote-gtk/) | done |
 
-Design follows the shared look of the native apps (`GiroCrab/DESIGN.md`): flat main columns, slate text in
-three steps, one accent colour, numbers with tabular digits.
+Design follows the shared look of the native apps (`GiroCrab/DESIGN.md`) and the shared design system
+(`DesignSystem/out/…`: `windows/IronNote/DesignSystem/` and `ironnote-gtk/data/` are copies): flat main columns,
+slate text in three steps, one accent colour, numbers with tabular digits.
 
 ## Build (Mac)
 
@@ -40,6 +44,27 @@ cargo test                       # core tests
 
 During development: `./build-xcframework.sh --macos-only`, then `cd IronNoteApp && swift run IronNoteMac`
 (`--data-dir <folder>` uses another notebook folder than `~/Library/Application Support/IronNote`).
+
+## Build (Windows)
+
+Requirements: Rust (MSVC), .NET 8 SDK.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File windows\build.ps1            # core DLL + app (x64, Release)
+powershell -ExecutionPolicy Bypass -File windows\build.ps1 -Publish   # self-contained folder in target\winui-publish\
+```
+
+Notebook in `%LOCALAPPDATA%\Ironnote`; `Ironnote.exe --data-dir <folder>` uses another one.
+
+## Build (Linux, Steam Deck)
+
+Requirements: Rust, GTK 4.14+ and libadwaita 1.5+ development files (on the Deck: the `build` distrobox).
+
+```bash
+cargo build -p ironnote-gtk --release    # → target/release/ironnote
+```
+
+Notebook in `$XDG_DATA_HOME/ironnote`; see [ironnote-gtk/README.md](ironnote-gtk/README.md).
 
 ## Features to carry over (from the prototype)
 

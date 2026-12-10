@@ -691,6 +691,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ironnote-ffi"
+version = "0.2.0"
+dependencies = [
+ "ironnote-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "ironnote-gtk"
 version = "0.2.0"
 dependencies = [

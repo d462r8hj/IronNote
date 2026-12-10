@@ -1,8 +1,8 @@
 [workspace]
-members = ["ironnote-core", "uniffi-bindgen", "ironnote-gtk"]
+members = ["ironnote-core", "uniffi-bindgen", "ironnote-gtk", "ironnote-ffi"]
 # The GTK app needs GTK 4 / libadwaita (Linux); plain `cargo build` / `cargo test`
-# stay core-only so they work on every machine.
-default-members = ["ironnote-core", "uniffi-bindgen"]
+# leave it out so they work on every machine.
+default-members = ["ironnote-core", "uniffi-bindgen", "ironnote-ffi"]
 resolver = "3"
 
 [workspace.package]
